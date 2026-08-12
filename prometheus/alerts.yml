@@ -1,0 +1,11 @@
+groups:
+  - name: ticketwise_alerts
+    rules:
+      - alert: APIEndpointDown
+        expr: probe_success{job="blackbox"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "API endpoint {{ $labels.target }} is down"
+          description: "The endpoint {{ $labels.target }} has been failing for more than 30 seconds."
